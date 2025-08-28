@@ -380,7 +380,7 @@ const SubscribeHandle = async (e) => {
       disabled={activeCategoryId === cat._id}
       className={`category-scroll-btn${activeCategoryId === cat._id ? ' active' : ''}`}
       onClick={() => {
-        navigate('/recomended-blogs', {
+        navigate('/recommended-blogs', {
           state: {
             selectedCategory: cat._id,
             contentType: 'category-specific',
@@ -399,7 +399,7 @@ const SubscribeHandle = async (e) => {
       {/* Main Content */}
       <div className="blog-container">
       <div className='back_to_blogs_wrapper'>
-        <Link to='/recomended-blogs' className='back_to_blogs_link'> <img src={back_to_blogs} alt="" style={{width: '18px', height: '15px', marginRight: '3px'}} />Back to blogs</Link>
+        <Link to='/recommended-blogs' className='back_to_blogs_link'> <img src={back_to_blogs} alt="" style={{width: '18px', height: '15px', marginRight: '3px'}} />Back to blogs</Link>
 
       </div>
         {/* Left Content */}

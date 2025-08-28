@@ -1148,7 +1148,7 @@ useEffect(() => {
   <>
     {leafCategoryBlogs.slice(0, 3).map(blog => (
       <Link
-        to={`/${blog.slug}`}
+        to={`/recomended-blogs/${blog.slug}`}
         key={blog._id}
         className="blog-header-menu-blog-item"
         onClick={() => {
@@ -1163,6 +1163,7 @@ useEffect(() => {
         </div>
       </Link>
     ))}
+
 
     <div
       className="blog-header-menu-seeall"
@@ -1212,7 +1213,7 @@ useEffect(() => {
   <>
     {leafCategoryBlogs.slice(0, 3).map(blog => (
       <Link
-        to={`/${blog.slug}`}
+        to={`/recomended-blogs/${blog.slug}`}
         key={blog._id}
         className="blog-header-menu-blog-item"
         onClick={() => {
@@ -1912,7 +1913,7 @@ useEffect(() => {
               <div className="latest-researches-no-blogs">No articles found for this category.</div>
             ) : (
               categoryBlogs.map((blog) => (
-                <Link to={`/${blog?.slug}`} key={blog._id} className="latest-research-card">
+                <Link to={`/recomended-blogs/${blog?.slug}`} key={blog._id} className="latest-research-card">
                   <div className="latest-research-image">
                     <img
                       src={blog.coverImage || `https://source.unsplash.com/random/600x400/?yoga,${blog._id}`}
@@ -2013,7 +2014,7 @@ useEffect(() => {
               <div className="latest-researches-no-blogs">No articles found for this category.</div>
             ) : (
               latestResearchesBlogs.map((blog) => (
-                <Link to={`/${blog?.slug}`} key={blog._id} className="latest-research-card">
+                <Link to={`/recomended-blogs/${blog?.slug}`} key={blog._id} className="latest-research-card">
                   <div className="latest-research-image">
                     <img
                       src={blog.coverImage || `https://source.unsplash.com/random/600x400/?yoga,${blog._id}`}
