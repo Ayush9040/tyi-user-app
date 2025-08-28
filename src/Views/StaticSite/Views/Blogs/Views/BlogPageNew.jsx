@@ -185,7 +185,7 @@ const fetchMobileSubcategoryBlogs2 = async (categoryId, subCategoryId) => {
   setMobileBlogsLoading(true);
   try {
     const response = await axios.get(
-      `https://tyi-test.theyogainstitute.org/cms-api/v1/post?page=1&limit=10&category=${categoryId}&subCategory=${subCategoryId}`
+      `${cmsBaseDomain}/post?page=1&limit=10&category=${categoryId}&subCategory=${subCategoryId}&isRecommended=true`
     );
     setMobileBlogs(response.data.data || []);
   } catch (error) {
@@ -201,7 +201,7 @@ const fetchMobileLeafCategoryBlogs2 = async (categoryId, subCategoryId, leafCate
   setMobileBlogsLoading(true);
   try {
     const response = await axios.get(
-      `https://tyi-test.theyogainstitute.org/cms-api/v1/post?page=1&limit=10&category=${categoryId}&subCategory=${subCategoryId}&leafCategory=${leafCategoryId}`
+      `${cmsBaseDomain}/post?page=1&limit=10&category=${categoryId}&subCategory=${subCategoryId}&leafCategory=${leafCategoryId}&isRecommended=true`
     );
     setMobileBlogs(response.data.data || []);
   } catch (error) {
@@ -219,7 +219,7 @@ const handleMobileSearch2 = async (query) => {
     setMobileBlogsLoading(true);
     try {
       const response = await axios.get(
-        `https://tyi-test.theyogainstitute.org/cms-api/v1/post/search?query=${query}`
+        `${cmsBaseDomain}/post/search?query=${query}`
       );
       setMobileBlogs(response.data.data || []);
       setMobileMenuView('blogs');
@@ -267,7 +267,7 @@ const handleMobileSearch2 = async (query) => {
       // Use the passed categoryId or fall back to selectedCategoryData
       const categoryToUse = categoryId || selectedCategoryData?._id || '';
       const response = await axios.get(
-        `https://tyi-test.theyogainstitute.org/cms-api/v1/post?page=${page}&limit=${limit}&category=${categoryToUse}`
+        `${cmsBaseDomain}/post?page=${page}&limit=${limit}&category=${categoryToUse}`
       );
       setLatestResearchesBlogs(response.data.data || []);
       setLatestResearchesTotal(response.data.total || 0);
@@ -284,7 +284,7 @@ const handleMobileSearch2 = async (query) => {
     setCategoryBlogsLoading(true);
     try {
       const response = await axios.get(
-        `https://tyi-test.theyogainstitute.org/cms-api/v1/post?page=${page}&limit=${limit}&category=${categoryId}`
+        `${cmsBaseDomain}/post?page=${page}&limit=${limit}&category=${categoryId}`
       );
       setCategoryBlogs(response.data.data || []);
       setCategoryBlogsPagination({
@@ -323,7 +323,7 @@ const handleMobileSearch2 = async (query) => {
   const fetchRecentBlogs = async (categoryId = null, page = 1, limit = 10) => {
     setRecentBlogsLoading(true);
     try {
-      let url = `${cmsBaseDomain}/post?page=${page}&limit=${limit}`;
+      let url = `${cmsBaseDomain}/post?page=${page}&limit=${limit}&isRecommended=true`;
       if (categoryId && categoryId !== 'all') {
         url += `&category=${categoryId}`;
       }
@@ -343,7 +343,7 @@ const handleMobileSearch2 = async (query) => {
     setFeaturedStoriesLoading(true);
     try {
       const response = await axios.get(
-        'https://tyi-test.theyogainstitute.org/cms-api/v1/post?page=1&limit=5&feature=true'
+        `${cmsBaseDomain}/post?page=1&limit=5&feature=true&isRecommended=true`
       );
       setFeaturedStories(response.data.data || []);
     } catch (error) {
@@ -358,7 +358,7 @@ const handleMobileSearch2 = async (query) => {
     setPopularArticlesLoading(true);
     try {
       const response = await axios.get(
-        'https://tyi-test.theyogainstitute.org/cms-api/v1/post?page=1&limit=3&popular=true'
+        `${cmsBaseDomain}/post?page=1&limit=3&popular=true&isRecommended=true`
       );
       setPopularArticles(response.data.data || []);
     } catch (error) {
@@ -755,7 +755,7 @@ const fetchMobileCategoryBlogs = async (categoryId) => {
   setMobileBlogsLoading(true);
   try {
     const response = await axios.get(
-      `https://tyi-test.theyogainstitute.org/cms-api/v1/post?page=1&limit=10&category=${categoryId}`
+      `${cmsBaseDomain}/post?page=1&limit=10&category=${categoryId}&isRecommended=true`
     );
     setMobileBlogs(response.data.data || []);
   } catch (error) {
@@ -771,7 +771,7 @@ const fetchMobileSubcategoryBlogs = async (categoryId, subCategoryId) => {
   setMobileBlogsLoading(true);
   try {
     const response = await axios.get(
-      `https://tyi-test.theyogainstitute.org/cms-api/v1/post?page=1&limit=10&category=${categoryId}&subCategory=${subCategoryId}`
+      `${cmsBaseDomain}/post?page=1&limit=10&category=${categoryId}&subCategory=${subCategoryId}&isRecommended=true`
     );
     setMobileBlogs(response.data.data || []);
   } catch (error) {
@@ -787,7 +787,7 @@ const fetchMobileLeafCategoryBlogs = async (categoryId, subCategoryId, leafCateg
   setMobileBlogsLoading(true);
   try {
     const response = await axios.get(
-      `https://tyi-test.theyogainstitute.org/cms-api/v1/post?page=1&limit=10&category=${categoryId}&subCategory=${subCategoryId}&leafCategory=${leafCategoryId}`
+      `${cmsBaseDomain}/post?page=1&limit=10&category=${categoryId}&subCategory=${subCategoryId}&leafCategory=${leafCategoryId}&isRecommended=true`
     );
 
     if (!response.data.data || response.data.data.length === 0) {
@@ -901,7 +901,7 @@ useEffect(() => {
   const fetchAllBlogs = async () => {
     try {
       const response = await axios.get(
-        'https://tyi-test.theyogainstitute.org/cms-api/v1/post?page=1&limit=100' // Increased limit to get more results
+        `${cmsBaseDomain}/post?page=1&limit=10&isRecommended=true` // Increased limit to get more results
       );
       setAllBlogs(response.data.data || []);
     } catch (error) {
@@ -1723,7 +1723,7 @@ const fetchSubcategoryBlogs = async (categoryId, subcategoryId, page = 1, limit 
     {/* First column: Main Card */}
     <div className="blog-featured-main-card">
       {featuredStories[0] && (
-        <Link to={`/${featuredStories[0].slug}`}>
+        <Link to={`/recomended-blogs/${featuredStories[0].slug}`}>
           <img className="blog-featured-main-img" src={featuredStories[0].coverImage} alt={featuredStories[0].title} />
           <div className="blog-featured-main-content">
             <h3 className="blog-featured-main-title">{featuredStories[0].title}</h3>
@@ -1739,7 +1739,7 @@ const fetchSubcategoryBlogs = async (categoryId, subcategoryId, page = 1, limit 
     {/* Second column: Side List */}
     <div className="blog-featured-side-list">
       {featuredStories.slice(1, 5).map((item, idx) => (
-        <Link to={`/${item.slug}`} className="blog-featured-side-card" key={item._id || idx}>
+        <Link to={`/recomended-blogs/${item.slug}`} className="blog-featured-side-card" key={item._id || idx}>
           <img className="blog-featured-side-img" src={item.coverImage} alt={item.title} />
           <div className="blog-featured-side-content">
             <h4 className="blog-featured-side-title">
@@ -1767,7 +1767,7 @@ const fetchSubcategoryBlogs = async (categoryId, subcategoryId, page = 1, limit 
       <div>Loading...</div>
     ) : (
       popularArticles.map((item, idx) => (
-        <Link to={`/${item.slug}`} className="blog-card blog-popular-card" key={item._id || idx}>
+        <Link to={`/recomended-blogs/${item.slug}`} className="blog-card blog-popular-card" key={item._id || idx}>
           <img className="blog-card-img" src={item.coverImage} alt={item.title} />
           <div className="blog-card-content">
             {/* {item.categories && item.categories[0] && (
@@ -1813,7 +1813,7 @@ const fetchSubcategoryBlogs = async (categoryId, subcategoryId, page = 1, limit 
     <div>No articles found for this category.</div>
   ) : (
     recentBlogs.map((item, idx) => (
-      <Link to={`/${item.slug}`} className="blog-card blog-recent-card" key={item._id || idx}>
+      <Link to={`/recomended-blogs/${item.slug}`} className="blog-card blog-recent-card" key={item._id || idx}>
         <img className="blog-card-img" src={item.coverImage} alt={item.title} />
         <div className="blog-card-content">
           {/* {item.categories && item.categories[0] && (

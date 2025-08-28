@@ -24,8 +24,9 @@ import back_to_blogs from './images/back_to_blog.svg';
 import fb_below from './images/fb_below.svg';
 import below_in from './images/linkedin_below.svg';
 import below_wa from './images/below_wa.svg';
+import { cmsBaseDomain } from '../../../../../Constants/appSettings';
 
-const BlogAnother = () => {
+const BlogAnotherNew = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { contentId } = useParams();
@@ -112,7 +113,7 @@ const BlogAnother = () => {
 
   // Fetch categories for top bar
   useEffect(() => {
-    axios.get('https://tyi-test.theyogainstitute.org/cms-api/v1/category')
+    axios.get(`${cmsBaseDomain}/category`)
       .then(res => setCategories(res.data?.data || res.data || []))
       .catch(() => setCategories([]));
   }, []);
@@ -126,7 +127,7 @@ const BlogAnother = () => {
   // Fetch related blogs (limit 3)
   useEffect(() => {
     axios
-      .get('https://tyi-test.theyogainstitute.org/cms-api/v1/post?page=1&limit=3')
+      .get(`${cmsBaseDomain}/post?page=1&limit=3`)
       .then(res => setRelatedBlogs(res.data?.data || []))
       .catch(() => setRelatedBlogs([]));
   }, []);
@@ -195,14 +196,14 @@ const BlogAnother = () => {
     try {
       if (likedComments[commentId]) {
         await axios.put(
-          `https://tyi-test.theyogainstitute.org/cms-api/v1/comment/unlikeComment/${commentId}`,
+          `${cmsBaseDomain}/comment/unlikeComment/${commentId}`,
           {},
           { headers: { 'Authorization': `Bearer ${token}` } }
         );
         setLikedComments(prev => ({ ...prev, [commentId]: false }));
       } else {
         await axios.put(
-          `https://tyi-test.theyogainstitute.org/cms-api/v1/comment/likeComment/${commentId}`,
+          `${cmsBaseDomain}/comment/likeComment/${commentId}`,
           {},
           { headers: { 'Authorization': `Bearer ${token}` } }
         );
@@ -269,7 +270,7 @@ const BlogAnother = () => {
     const token = localStorage.getItem('authorizationToken') || '';
     try {
       await axios.post(
-        `https://tyi-test.theyogainstitute.org/cms-api/v1/comment?postId=${blogData._id}`,
+        `${cmsBaseDomain}/comment?postId=${blogData._id}`,
         {
           content: commentForm.content,
           user: {
@@ -693,7 +694,7 @@ const BlogAnother = () => {
                     const shortDesc = plainText.trim().substring(0, 40);
                     const displayDesc = shortDesc.length === 40 ? `${shortDesc}...` : shortDesc;
                     return (
-                      <Link to={`/${blog.slug}`} className="related-card" key={blog._id}>
+                      <Link to={`/recomended-blogs/${blog.slug}`} className="related-card" key={blog._id}>
                         <img
                           src={blog.coverImage || 'https://via.placeholder.com/100'}
                           alt={blog.title}
@@ -721,4 +722,4 @@ const BlogAnother = () => {
   );
 };
 
-export default BlogAnother;
+export default BlogAnotherNew;

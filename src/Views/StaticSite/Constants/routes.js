@@ -898,13 +898,22 @@ const staticSiteRoutes = [
     name: 'CorporateWellness',
   },
   {
-    Component: DescisionComp,
-    path: '/:contentId',
-    exact: true,
-    id: 'statisSiteCourse',
-    routePath: '/:contentId',
-    name: 'singleCourse',
-  },
+  Component: DescisionComp,
+  path: '/blogs/:contentId',
+  exact: true,
+  id: 'oldBlog',
+  routePath: '/blogs/:contentId',
+  name: 'oldBlog'
+},
+{
+  Component: DescisionComp,
+  path: '/recomended-blogs/:contentId',
+  exact: true,
+  id: 'newBlog',
+  routePath: '/recomended-blogs/:contentId',
+  name: 'newBlog'
+},
+
   // {
   //   Component:KidsCamp,
   //   path:'/kids-camp',
