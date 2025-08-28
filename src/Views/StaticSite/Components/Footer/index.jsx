@@ -146,6 +146,10 @@ const Footer = () => {
             <Link to="/csr">
               <li>CSR</li>
             </Link>
+            <Link to="/recommended-blogs">
+              <li>Blog Journal</li>
+            </Link>
+            
           </ul>
           <div className="carrier-list">
             <ul>

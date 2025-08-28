@@ -981,6 +981,11 @@ const fetchSubcategoryBlogs = async (categoryId, subcategoryId, page = 1, limit 
   }
 };
 
+useEffect(() => {
+  window.scrollTo(0, 0);
+}, []); // Runs once on component mount
+
+
 
 
 
