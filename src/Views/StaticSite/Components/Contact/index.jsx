@@ -19,6 +19,7 @@ import baseDomain, {
   background,
 } from '../../assets/images/imageAsset'
 import { mobile } from '../../assets/icons/icon'
+import Footer from '../Footer'
 
 
 const Contact = () => {
@@ -213,11 +214,11 @@ const Contact = () => {
 
         <div className='why-text banner-text_contact'>
           <div className='banner-heading'>
-            Contact Us
+            We’re here to support your wellness journey.
             {/* <div className='bottom-line'></div> */}
           </div>
-          <p className='banner_desc'>Our team is happy to answer any questions you have.
-            <p className='contact_line_fixed'>Fill out the form below, and we’ll be in touch as soon as possible.</p></p>
+          {/* <p className='banner_desc'>Our team is happy to answer any questions you have.</p> */}
+          <p className='contact_line_fixed'>Whether you have questions about our yoga programmes, retreats, or wellness consultations, we’d love to hear from you.</p>
 
 
         </div>
@@ -225,141 +226,157 @@ const Contact = () => {
       </div>
 
       {/* contact div container */}
+      <div style={{ position: 'relative' }}>
+        <img src="/images/logo-grad-right.png" className='corner-image' alt="" style={{ position: 'absolute', right: 0, top: '-20px' }} />
+        <img src="/images/logo-grad-left.png" className='corner-image' alt="" style={{ position: 'absolute', left: 0, top: '-20px' }} />
+        <div className='head-txt-1'>Get in touch</div>
+        <div className='head-txt-2'>We’d love to hear from you. Please fill out this form.</div>
+        <div className="contact_container">
 
-      <div className="contact_container">
-        <div className="left_contact_container">
-          <div className="form-field">
-            <InputComponent
-              type="text"
-              placeholder="Full Name"
-              value={name}
-              form={formData}
-              setField={setFormData}
-              keyName="name"
-              errorCheck={setEmpty}
-            />
-            {empty === 1 && <small style={{ color: 'red', float: 'right', fontSize: '12px' }}> Please enter your name</small>}
-          </div>
-          <div className="form-field">
-            <InputComponent
-              type="email"
-              placeholder="Email id"
-              value={email}
-              form={formData}
-              setField={setFormData}
-              keyName="email"
-              errorCheck={setEmpty}
-            />
-            {empty === 2 && <small style={{ marginBottom: '0rem', float: 'right', color: 'red', fontSize: '12px' }}> Please enter an valid E-mail</small>}
-          </div>
-          <div className="form-field phone_contact_input">
-            <PhoneInput
-              // type="number"
-              placeholder="Mobile Number"
-              value={phoneNumber.mobile}
-              form={formData}
-              setField={setFormData}
-              keyName="contact"
-              errorCheck={setEmpty}
-              defaultCountry={countryFlag ? countryFlag : 'IN'}
-              onChange={(e) => {
-                setFormData({ ...formData, mobile: e })
-                handlePhoneChange(e)
-              }}
-            // onChange={(e) => {
-            //   console.log('Phone input value: ', e);
+          <div className="left_contact_container">
+            <div className="form-field">
+              <div className="label">Full name<span>*</span></div>
+              <InputComponent
+                type="text"
+                placeholder="Enter your full name"
+                value={name}
+                form={formData}
+                setField={setFormData}
+                keyName="name"
+                errorCheck={setEmpty}
+              />
+              {empty === 1 && <small style={{ color: 'red', float: 'right', fontSize: '12px' }}> Please enter your name</small>}
+            </div>
+            <div className="form-field" style={{ marginTop: '12px' }}>
+              <div className="label">Email id<span>*</span></div>
+              <InputComponent
+                type="email"
+                placeholder="Enter your email id"
+                value={email}
+                form={formData}
+                setField={setFormData}
+                keyName="email"
+                errorCheck={setEmpty}
+              />
+              {empty === 2 && <small style={{ marginBottom: '0rem', float: 'right', color: 'red', fontSize: '12px' }}> Please enter an valid E-mail</small>}
+            </div>
+            <div className="form-field " style={{ marginTop: '12px' }}>
+              <div className="label">Mobile Number<span>*</span></div>
+              <div className='phone_contact_input'>
+                <PhoneInput
+                  // type="number"
+                  placeholder="Enter your mobile number"
+                  value={phoneNumber.mobile}
+                  form={formData}
+                  setField={setFormData}
+                  keyName="contact"
+                  errorCheck={setEmpty}
+                  defaultCountry={countryFlag ? countryFlag : 'IN'}
+                  onChange={(e) => {
+                    setFormData({ ...formData, mobile: e })
+                    handlePhoneChange(e)
+                  }}
 
-            //   setFormData({ ...formData, contact: e })
-
-
-            //   if (typeof e === 'string' && e.trim() !== '') {
-            //       const phoneNumber = parsePhoneNumberFromString(e);
-            //       if (phoneNumber) {
-            //           console.log('Dial code: ', phoneNumber.countryCallingCode); // Extract dial code
-
-            //           // setDialCode(phoneNumber.countryCallingCode); 
-
-            //       } 
-            //   }
-            // }}
-
-            />
-
-          </div>
-          {empty === 3 && <div style={{ margin: '-0.75rem 0 0rem 0', textAlign: 'right', color: 'red', width: '100%', fontSize: '12px' }}> Please enter your phone number</div>}
-          <div className="text_area contact_text_box2">
-            <textarea
-              className="contact_text_box"
-              placeholder="Tell us more about how can we help you...."
-              type="text"
-              rows="4"
-              cols="49"
-              onChange={(e) => {
-                setFormData({
-                  ...formData,
-                  getMessage: e.target.value,
-                })
-              }}
-            />
-          </div>
-          {empty === 8 && (
-            <div style={{ width: '100%', margin: '-1rem', textAlign: 'end', color: 'red', fontSize: '12px' }}> Please enter your Message</div>
-          )}
-
-          <div className="tutions_btn">
-            <CommonBtn
-              text={'Send Message'}
-              buttonAction={handleEmpty}
-              isColor={'#CF5335'}
-            />
-          </div>
-          <div className="contact_us_popup">
-            {modal !== false && (modal === 'success' ? <MessageModal type='Thank you for your submission!' message='Our team will review your submission and get back to you within the next 24-48 hours. If you have any urgent queries, please feel free to contact us via mobile number or email' closePopup={false} button={'Close'} buttonAction={handleClose} /> : <MessageModal type='ERROR' message='Sorry! Please contact info@theyogaintitute.org' closePopup={setModal} />)}
-          </div>
-        </div>
-        <div className="right_contact_container">
-
-          <div className="logo_container">
-            <img src="/images/lotus_logo_svg.svg" alt="" loading='lazy' />
-          </div>
-
-          <div className="contact_right_desc">
-            <img src="/images/quotes_svg.svg" alt="" loading='lazy' />
-            <div className=''>Established in 1918 by Shri Yogendraji, The Yoga Institute is the world&apos;s oldest government recognised Yoga Centre. The founder&apos;s vision and mission was to make Yoga accessible to each and everyone across the globe.</div>
-          </div>
-
-          <div className="contact_details">
-            <h3>Contact Information</h3>
-            <div className="email_container">
-              <div className="email_contact_img">
-                <img src="/images/mail_svg.svg" alt="" loading='lazy' />
-              </div>
-              <div className="email_info">
-                info@theyogainstitute.org
+                />
               </div>
             </div>
-
-            <div className="email_container">
-              <div className="email_contact_img">
-                <img src="/images/phone_svg.svg" alt="" loading='lazy' />
-              </div>
-              <div className="email_info">
-                +91-7738155500, +91-22-26110506, <br />+91-22-26103568, +91-7045558181
-              </div>
+            {empty === 3 && <div style={{ margin: '-0.75rem 0 0rem 0', textAlign: 'right', color: 'red', width: '100%', fontSize: '12px' }}> Please enter your phone number</div>}
+            <div className="text_area contact_text_box2" style={{ marginTop: '12px' }}>
+              <div className="label">Add your Comment<span>*</span></div>
+              <textarea
+                className="contact_text_box"
+                placeholder="Enter your comments"
+                type="text"
+                rows="6"
+                cols="49"
+                onChange={(e) => {
+                  setFormData({
+                    ...formData,
+                    getMessage: e.target.value,
+                  })
+                }}
+              />
             </div>
+            {empty === 8 && (
+              <div style={{ width: '100%', margin: '-1rem', textAlign: 'end', color: 'red', fontSize: '12px' }}> Please enter your comments</div>
+            )}
 
-            <div className="email_container">
-              <div className="email_contact_img">
-                <img src="/images/location_svg.svg" alt="" loading='lazy' />
+            <div className="tutions_btn">
+              <CommonBtn
+                text={'Submit'}
+                buttonAction={handleEmpty}
+                isColor={'#CF5335'}
+              />
+            </div>
+            <div className="contact_us_popup">
+              {modal !== false && (modal === 'success' ?
+                <MessageModal type=' Thank You for Reaching Out!' image={'/images/meditate-dialog.webp'}
+                  message='Our team will get back to you shortly to assist with your query.'
+                  closePopup={false} button={'Close'} buttonAction={handleClose} /> :
+                <MessageModal type='ERROR'
+                  message='Sorry! Please contact info@theyogaintitute.org' closePopup={setModal} />)}
+            </div>
+          </div>
+          <div className="right_contact_container">
+
+            {/* <div className="logo_container">
+              <img src="/images/lotus_logo_svg.svg" alt="" loading='lazy' />
+            </div> */}
+
+            {/* <div className="contact_right_desc">
+              <img src="/images/quotes_svg.svg" alt="" loading='lazy' />
+              <div className=''>Established in 1918 by Shri Yogendraji, The Yoga Institute is the world&apos;s oldest government recognised Yoga Centre. The founder&apos;s vision and mission was to make Yoga accessible to each and everyone across the globe.</div>
+            </div> */}
+
+            <div className="contact_details">
+              {/* <h3>Contact Information</h3> */}
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d120656.46029192608!2d72.6989923433594!3d19.085077200000004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c9a916aaaaab%3A0xb1b1dcb9c91cb9a!2sThe%20Yoga%20Institute!5e0!3m2!1sen!2sin!4v1756359751404!5m2!1sen!2sin"
+               className='i-frame'
+                style={{ border: 0 }}
+                allowFullScreen=""
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                title="Map"
+              ></iframe>
+
+
+              <div className="email_container" style={{ marginTop: '12px' }}>
+                <div className="email_contact_img">
+                  <img src="/images/location_svg_new.svg" alt="" loading='lazy' />
+                </div>
+                <div className="email_info">
+                  Shri Yogendra Marg, Prabhat Colony, <br />
+                  Santacruz East, Mumbai - 400055 India
+                </div>
               </div>
-              <div className="email_info">
-                Shri Yogendra Marg, Prabhat Colony, <br />
-                Santacruz East, Mumbai - 400055 India
+
+              <div className="email_container">
+                <div className="email_contact_img">
+                  <img src="/images/phone_svg_new.svg" alt="" loading='lazy' />
+                </div>
+                <div className="email_info">
+                  +91-7738155500, +91-22-26110506, <br />+91-22-26103568, +91-7045558181
+                </div>
               </div>
+
+              <div className="email_container">
+                <div className="email_contact_img">
+                  <img src="/images/mail_svg_new.svg" alt="" loading='lazy' />
+                </div>
+                <div className="email_info">
+                  info@theyogainstitute.org
+                </div>
+              </div>
+
+
+
+
             </div>
           </div>
         </div>
       </div>
+      <Footer />
     </div>
   )
 }
