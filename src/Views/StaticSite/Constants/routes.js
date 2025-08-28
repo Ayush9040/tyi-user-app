@@ -382,6 +382,14 @@ const staticSiteRoutes = [
     name: 'Blog',
   },
   {
+    Component: BlogPageNew,
+    path: '/recommended-blogs',
+    exact: true,
+    id: 'statisSiteBlog',
+    routePath: '/recommended-blogs',
+    name: 'BlogNew',
+  },
+  {
     Component: latestResearches,
     path: '/latest-researches',
     exact: true,
