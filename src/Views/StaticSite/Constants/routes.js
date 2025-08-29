@@ -898,6 +898,14 @@ const staticSiteRoutes = [
     name: 'CorporateWellness',
   },
   {
+    Component: DescisionComp,
+    path: '/:contentId',
+    exact: true,
+    id: 'statisSiteCourse',
+    routePath: '/:contentId',
+    name: 'singleCourse',
+  },
+  {
   Component: DescisionComp,
   path: '/blogs/:contentId',
   exact: true,
