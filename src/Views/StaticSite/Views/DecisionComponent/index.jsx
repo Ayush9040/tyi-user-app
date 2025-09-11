@@ -37,10 +37,7 @@ const DescisionComp = () => {
         isLoading === 'BLOG' ? (
           isFromRecommended ? (
             <BlogAnotherNew />
-          ) : isFromBlogs ? (
-            <BlogAnother />
           ) : (
-            // fallback if URL matches neither (optional)
             <BlogAnother />
           )
         ) : AllCourses.some(item => item.key === contentId) ? (
